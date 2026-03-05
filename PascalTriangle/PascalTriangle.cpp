@@ -2,9 +2,9 @@
 //
 import std;
 
-auto CreateRow(const std::vector<int>& vLast)
+auto CreateRow(const std::vector<unsigned int>& vLast)
 {
-    std::vector<int> newRow{ 1 };
+    std::vector<unsigned int> newRow{ 1 };
 
     if (vLast.size() > 1)
     {
@@ -19,16 +19,16 @@ auto CreateRow(const std::vector<int>& vLast)
     return newRow;
 }
 
-auto PascalTriangle(int rows)
+auto PascalTriangle(unsigned int rows)
 {
     // Generates the Pascal Triangle
     // The first row
-    std::vector<int> vRow{ 1 };
-    std::vector<std::vector<int>> vRows{ vRow };
+    std::vector<unsigned int> vRow{ 1 };
+    std::vector<std::vector<unsigned int>> vRows{ vRow };
 
     for (int i = 1; i < rows; ++i)
     {
-        std::vector<int> vNewRow = CreateRow(vRows[i - 1]);
+        std::vector<unsigned int> vNewRow = CreateRow(vRows[i - 1]);
         vRows.emplace_back(vNewRow);
     }
 
@@ -43,15 +43,31 @@ int main()
     std::cin >> Qty;
     std::print("\n\nPascal's Triangle\n\n");
 
-    std::vector<std::vector<int>> vResult = PascalTriangle(Qty);
+    std::vector<std::vector<unsigned int>> vResult = PascalTriangle(Qty);
 
-    for (std::vector<int> vRow : vResult)
+    std::vector<std::string> vRows{};
+
+    for (std::vector<unsigned int> vRow : vResult)
     {
-        for (int r : vRow)
+        std::string str{ "" };
+
+        for (unsigned int r : vRow)
         {
-            std::print("{} ", r);
+            str += std::format("{: ^{}}", r, 6);
+            //std:: cout << std::format("{: ^{}}", r, 6);
         }        
 
-        std::print("\n");
+        // std::print("\n");
+
+        vRows.emplace_back(str);
     }
+
+    for (std::string s : vRows)
+    {
+        unsigned int SpaceCount = (unsigned int) ((vRows[vRows.size() - 1].length() - s.length()) / 2);
+        std::string spaces(SpaceCount, ' ');
+
+        print("{}{}\n", spaces, s);
+    }
+
 }
