@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PascalTriangle/PascalTriangle.vcxproj" />
+  <Project Path="PascalTriangle/PascalTriangle.vcxproj" Id="84c5e55e-8b72-440d-a208-61632e82deb0" />
 </Solution>

@@ -2,6 +2,8 @@
 //
 import std;
 
+#include <cassert>
+
 auto CreateRow(const std::vector<unsigned int>& vLast)
 {
     std::vector<unsigned int> newRow{ 1 };
@@ -21,10 +23,17 @@ auto CreateRow(const std::vector<unsigned int>& vLast)
 
 auto PascalTriangle(unsigned int rows)
 {
+    std::vector<std::vector<unsigned int>> vRows{  };
+
+    if (rows == 0)
+    {
+        return vRows;
+    }
+
     // Generates the Pascal Triangle
     // The first row
     std::vector<unsigned int> vRow{ 1 };
-    std::vector<std::vector<unsigned int>> vRows{ vRow };
+    vRows = { vRow };
 
     for (int i = 1; i < rows; ++i)
     {
@@ -37,13 +46,23 @@ auto PascalTriangle(unsigned int rows)
 
 int main()
 {
-    std::print("Quantity: ");
-
     int Qty = 0;
-    std::cin >> Qty;
+
+    while (Qty <= 0)
+    {
+        system("cls");
+        std::print("Quantity: ");
+        std::cin >> Qty;
+    }
+
+    unsigned int q = 0;
+    q = (unsigned int)Qty;
+
+    system("cls");
+
     std::print("\n\nPascal's Triangle\n\n");
 
-    std::vector<std::vector<unsigned int>> vResult = PascalTriangle(Qty);
+    std::vector<std::vector<unsigned int>> vResult = PascalTriangle(q);
 
     std::vector<std::string> vRows{};
 
